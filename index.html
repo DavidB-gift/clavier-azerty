@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Clavier AZERTY — Guide pratique de saisie</title>
+<meta name="author" content="DB Formation — David Billaud">
+<style>
+  @page { size: A4 landscape; margin: 0; }
+  :root {
+    --bleu: #14365c;
+    --bleu-clair: #e8eff7;
+    --vert: #0e7c7b;
+    --vert-clair: #e3f3f2;
+    --orange: #c8611a;
+    --orange-clair: #fdf0e3;
+    --rouge: #b3261e;
+    --texte: #1c2530;
+    --gris: #5b6875;
+    --z: 1;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; padding: 0; }
+  body {
+    font-family: Arial, "Liberation Sans", Helvetica, "DejaVu Sans", sans-serif;
+    font-size: 8.3pt;
+    line-height: 1.27;
+    color: var(--texte);
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* ---------- Feuilles ---------- */
+  .sheet {
+    width: 297mm;
+    height: 210mm;
+    display: flex;
+    position: relative;
+    overflow: hidden;
+    background: #fff;
+    page-break-after: always;
+    break-after: page;
+  }
+  .sheet:last-of-type { page-break-after: auto; break-after: auto; }
+  .panel {
+    width: 100mm;
+    height: 210mm;
+    padding: 7.5mm 7mm 6.5mm;
+    overflow: hidden;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel.flap { width: 97mm; }
+
+  /* Repères de pliage */
+  .fold { position: absolute; width: 0; border-left: 0.2mm dashed #b9c2cc; height: 3.5mm; }
+  .fold.t { top: 0; } .fold.b { bottom: 0; }
+
+  /* ---------- Typographie ---------- */
+  h2 {
+    font-size: 11.2pt;
+    line-height: 1.15;
+    margin: 0 0 2mm;
+    color: #fff;
+    background: var(--bleu);
+    padding: 1.7mm 2.6mm;
+    border-radius: 1.6mm;
+    display: flex;
+    align-items: center;
+    gap: 2mm;
+  }
+  h2 svg { width: 4.5mm; height: 4.5mm; flex: none; }
+  h2.vert { background: var(--vert); }
+  h2.orange { background: var(--orange); }
+  h3 {
+    font-size: 8.7pt;
+    margin: 2mm 0 1mm;
+    color: var(--bleu);
+    text-transform: uppercase;
+    letter-spacing: 0.03em;
+    border-bottom: 0.25mm solid #c9d5e2;
+    padding-bottom: 0.5mm;
+  }
+  p { margin: 0 0 1.2mm; }
+  b, strong { font-weight: 700; color: #0d2440; }
+  .k { white-space: nowrap; }
+  .spacer { flex: 1; }
+
+  /* Touches visuelles */
+  kbd {
+    display: inline-block;
+    font-family: Arial, "Liberation Sans", Helvetica, sans-serif;
+    font-size: 7.6pt;
+    font-weight: 700;
+    color: #0d2440;
+    background: #f1f5f9;
+    border: 0.25mm solid #94a3b8;
+    border-bottom-width: 0.5mm;
+    border-radius: 0.9mm;
+    padding: 0.1mm 1.3mm;
+    line-height: 1.2;
+    white-space: nowrap;
+  }
+  kbd.m { background: var(--vert-clair); border-color: var(--vert); color: #074746; }
+  kbd.a { background: var(--orange-clair); border-color: var(--orange); color: #7c380b; }
+  kbd.b { background: var(--bleu-clair); border-color: var(--bleu); color: var(--bleu); }
+
+  /* Listes */
+  ul { list-style: none; margin: 0 0 1.5mm; padding: 0; }
+  li { position: relative; padding-left: 3.5mm; margin-bottom: 0.95mm; }
+  li::before {
+    content: "";
+    position: absolute; left: 0.4mm; top: 1.15mm;
+    width: 1.5mm; height: 1.5mm; border-radius: 50%;
+    background: var(--vert);
+  }
+  li.no::before {
+    content: "\00D7";
+    background: none; color: var(--rouge);
+    font-weight: 800; font-size: 11pt; line-height: 1;
+    top: -0.55mm; left: -0.1mm; width: auto; height: auto;
+  }
+
+  /* Encadrés */
+  .box {
+    border-radius: 1.6mm;
+    padding: 1.9mm 2.5mm 1.2mm;
+    margin: 0.8mm 0 1.7mm;
+    background: var(--orange-clair);
+    border-left: 1.1mm solid var(--orange);
+  }
+  .box.vert { background: var(--vert-clair); border-left-color: var(--vert); }
+  .box.bleu { background: var(--bleu-clair); border-left-color: var(--bleu); }
+  .box h4 { margin: 0 0 0.9mm; font-size: 8.7pt; color: var(--orange); }
+  .box.vert h4 { color: var(--vert); }
+  .box.bleu h4 { color: var(--bleu); }
+  .box p:last-child, .box ul:last-child, .box ol:last-child { margin-bottom: 0.4mm; }
+
+  /* Liste numérotée (pastilles) */
+  ol.gold { list-style: none; margin: 0 0 1.8mm; padding: 0; counter-reset: g; }
+  ol.gold li {
+    counter-increment: g; padding-left: 7.2mm; margin-bottom: 2.3mm; min-height: 5.2mm;
+    font-size: 8.7pt; line-height: 1.29;
+  }
+  ol.gold li::before {
+    content: counter(g);
+    position: absolute; left: 0; top: 0.1mm;
+    width: 5mm; height: 5mm; border-radius: 50%;
+    background: var(--vert); color: #fff;
+    font-weight: 700; font-size: 8.4pt; line-height: 5mm; text-align: center;
+  }
+
+  ol.steps { margin: 0 0 0.6mm; padding-left: 4.2mm; }
+  ol.steps li { padding-left: 0.6mm; margin-bottom: 0.65mm; }
+  ol.steps li::before { content: none; }
+
+  /* Tableaux compacts */
+  table.memo {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 0 0 1.6mm;
+    font-size: 8pt;
+  }
+  table.memo th {
+    text-align: left;
+    background: var(--bleu-clair);
+    color: var(--bleu);
+    font-size: 7.5pt;
+    text-transform: uppercase;
+    letter-spacing: 0.02em;
+    padding: 1mm 1.4mm;
+    border-bottom: 0.35mm solid #a8bfd8;
+  }
+  table.memo td {
+    padding: 0.95mm 1.4mm;
+    border-bottom: 0.2mm solid #dce4ed;
+    vertical-align: middle;
+  }
+  table.memo tr:last-child td { border-bottom: 0; }
+  table.memo td.sym {
+    font-size: 10.8pt;
+    font-weight: 800;
+    color: var(--bleu);
+    text-align: center;
+    width: 9mm;
+    background: #f8fafd;
+  }
+  table.memo td.sym.o { color: var(--orange); background: #fff9f3; }
+  table.memo td.code { white-space: nowrap; font-weight: 700; color: #0d2440; }
+  table.memo td.note { color: var(--gris); font-size: 7.5pt; }
+
+  /* Grille 2 colonnes pour codes secondaires */
+  .grid2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1.2mm 2.2mm;
+    margin: 0 0 1.6mm;
+  }
+  .alt-pill {
+    display: flex;
+    align-items: center;
+    gap: 1.8mm;
+    background: #f8fafd;
+    border: 0.2mm solid #d5dfe9;
+    border-radius: 1.2mm;
+    padding: 0.9mm 1.6mm;
+  }
+  .alt-pill .ch {
+    font-size: 10.6pt;
+    font-weight: 800;
+    color: var(--orange);
+    width: 5.5mm;
+    text-align: center;
+    flex: none;
+  }
+  .alt-pill .cd { font-size: 7.8pt; font-weight: 700; color: #0d2440; white-space: nowrap; }
+
+  /* Barres visuelles pour largeurs d'espaces */
+  .sp-row {
+    padding: 1.2mm 0;
+    border-bottom: 0.2mm solid #d5dde6;
+  }
+  .sp-row:last-child { border-bottom: 0; }
+  .sp-head {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 2mm;
+  }
+  .sp-head .sp-name { font-weight: 700; color: #0d2440; }
+  .sp-head .sp-code { font-size: 7.6pt; font-weight: 700; color: var(--bleu); white-space: nowrap; }
+  .sp-desc { font-size: 7.6pt; color: var(--gris); margin-top: 0.4mm; display: flex; align-items: flex-start; gap: 1.8mm; }
+  .sp-desc .sp-txt { flex: 1; min-width: 0; }
+  .sp-bar {
+    display: inline-flex;
+    align-items: center;
+    flex: none;
+    margin-top: 0.45mm;
+    font-size: 6.8pt;
+    color: var(--bleu);
+    font-weight: 700;
+  }
+  .sp-bar i {
+    display: inline-block;
+    height: 2.3mm;
+    background: var(--vert);
+    border-left: 0.3mm solid var(--bleu);
+    border-right: 0.3mm solid var(--bleu);
+    opacity: 0.78;
+  }
+
+  /* Schéma SVG touches 3 niveaux */
+  .diagram {
+    background: #f7fafd;
+    border: 0.25mm solid #d2dfec;
+    border-radius: 1.8mm;
+    padding: 2mm 2mm 1.5mm;
+    margin: 0 0 1.8mm;
+    text-align: center;
+  }
+  .diagram svg { width: 100%; height: auto; display: block; }
+  .diagram .cap { font-size: 7.4pt; color: var(--gris); margin-top: 1mm; }
+
+  .sign {
+    border-top: 0.3mm solid var(--bleu);
+    padding-top: 1.5mm;
+    font-size: 7.4pt; color: var(--gris); text-align: center;
+  }
+  .sign b { font-size: 8.5pt; color: var(--bleu); }
+  .sign .site { color: var(--vert); font-weight: 700; font-size: 7.9pt; }
+
+  /* ---------- Couverture ---------- */
+  .cover {
+    background: var(--bleu);
+    color: #fff;
+    text-align: center;
+    padding: 12mm 8.5mm 9.5mm;
+    align-items: center;
+  }
+  .cover .sur {
+    font-size: 8.4pt; letter-spacing: 0.15em; text-transform: uppercase;
+    color: #a9c6e6; border: 0.25mm solid #5d81aa; border-radius: 5mm; padding: 1.4mm 4mm;
+  }
+  .cover .visuel { width: 58mm; height: 48mm; margin: 11mm 0 8mm; }
+  .cover h1 { font-size: 24pt; line-height: 1.08; margin: 0 0 4.5mm; font-weight: 800; }
+  .cover h1 span { color: #7fe0d2; }
+  .cover .sub { font-size: 10.2pt; line-height: 1.35; color: #dbe7f4; margin: 0 1mm 7.5mm; }
+  .chips { display: flex; flex-wrap: wrap; gap: 1.7mm; justify-content: center; }
+  .chips span {
+    background: rgba(255,255,255,0.13); border-radius: 4mm; padding: 1.2mm 3.2mm; font-size: 8.3pt;
+  }
+  .cover .who { font-size: 8.8pt; color: #dbe7f4; line-height: 1.38; }
+  .cover .who b { color: #fff; font-size: 10.5pt; display: block; margin-bottom: 0.6mm; }
+  .cover .who .dom { color: #7fe0d2; font-weight: 700; font-size: 8.6pt; }
+
+  /* ---------- Écran ---------- */
+  .bar { display: none; }
+  @media screen {
+    body { background: #55606c; padding: 0 0 24px; }
+    .bar {
+      display: flex; flex-wrap: wrap; gap: 10px 18px; align-items: center; justify-content: center;
+      background: #1d2733; color: #e7edf3; padding: 10px 16px;
+      font-size: 14px; line-height: 1.35; position: sticky; top: 0; z-index: 5;
+    }
+    .bar button, .bar a.btn {
+      font: inherit; font-weight: 600; cursor: pointer; text-decoration: none;
+      background: #2bb3a3; color: #06211f; border: 0; border-radius: 6px; padding: 8px 16px;
+    }
+    .bar a.btn { background: #f0b45a; }
+    .bar span { max-width: 760px; }
+    .label { color: #e7edf3; font-size: 13px; text-align: center; margin: 18px 0 8px; }
+    .sheet { margin: 0 auto; box-shadow: 0 4px 22px rgba(0,0,0,0.45); zoom: var(--z); }
+  }
+  @media print {
+    .bar, .label { display: none !important; }
+  }
+</style>
+</head>
+<body>
+
+<div class="bar">
+  <button type="button" onclick="window.print()">Imprimer</button>
+  <a class="btn" href="brochure-clavier-azerty.pdf" download="brochure-clavier-azerty.pdf">Télécharger le PDF</a>
+  <span>Impression : A4 <b style="color:#fff">paysage</b>, <b style="color:#fff">recto verso « retourner sur les bords courts »</b>, échelle 100 %, sans en-têtes ni pieds de page. Pliage en 3 : rabattre le volet de droite de l'intérieur en premier, puis le volet de gauche.</span>
+</div>
+
+<div class="label">Feuille 1 — extérieur (rabat · dos · couverture)</div>
+
+<!-- =================== FEUILLE 1 : EXTÉRIEUR =================== -->
+<section class="sheet" id="exterieur">
+  <i class="fold t" style="left:97mm"></i><i class="fold b" style="left:97mm"></i>
+  <i class="fold t" style="left:197mm"></i><i class="fold b" style="left:197mm"></i>
+
+  <!-- Rabat intérieur (vu en premier à l'ouverture) -->
+  <div class="panel flap">
+    <h2 class="vert">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.2 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8z"/></svg>
+      Les 6 règles d'or
+    </h2>
+    <ol class="gold">
+      <li><b>Une touche = jusqu'à 3 signes.</b> Bas gauche : appui direct. Haut gauche : avec <kbd class="m">Maj</kbd>. Bas droite : avec <kbd class="a">Alt Gr</kbd>.</li>
+      <li><b>Maintenir, puis frapper.</b> Pour <kbd class="m">Maj</kbd> ou <kbd class="a">Alt Gr</kbd>, gardez la touche enfoncée, tapez le caractère, puis relâchez.</li>
+      <li><b>Accent circonflexe et tréma : en 2 temps.</b> Tapez d'abord l'accent (rien n'apparaît), relâchez, puis tapez la voyelle.</li>
+      <li><b>Ne pas confondre Maj et Verr. Maj.</b> <kbd class="m">Maj</kbd> sert pour un caractère isolé ; <kbd>Verr. Maj</kbd> verrouille les majuscules.</li>
+      <li><b>Codes Alt sur le pavé numérique.</b> Activez <kbd>Verr. Num</kbd>, maintenez <kbd class="b">Alt</kbd> (à gauche), tapez le code, puis relâchez.</li>
+      <li><b>Les majuscules s'accentuent.</b> En français, <b>É, È, À, Ç</b> évitent les ambiguïtés (<i>UN INTERNE TUÉ</i>).</li>
+    </ol>
+
+    <div class="box">
+      <h4>PC portable sans pavé numérique ?</h4>
+      <ul>
+        <li>Appuyez sur <kbd class="b">Windows</kbd> + <kbd>.</kbd> (point) et ouvrez l'onglet <b>Symboles</b> pour insérer n'importe quel caractère.</li>
+        <li>Dans <b>Word</b> : onglet <b>Insertion &gt; Symbole &gt; Autres symboles</b>.</li>
+        <li>Le <b>clic droit</b> sur un mot souligné propose souvent la majuscule accentuée.</li>
+      </ul>
+    </div>
+
+    <div class="box bleu">
+      <h4>5 raccourcis qui changent la vie</h4>
+      <ul>
+        <li><span class="k"><kbd class="b">Ctrl</kbd> + <kbd>Z</kbd></span> : <b>Annuler</b> la dernière action (votre filet de sécurité).</li>
+        <li><span class="k"><kbd class="b">Ctrl</kbd> + <kbd>C</kbd></span> / <span class="k"><kbd class="b">Ctrl</kbd> + <kbd>V</kbd></span> : <b>Copier</b> / <b>Coller</b>.</li>
+        <li><span class="k"><kbd class="b">Ctrl</kbd> + <kbd>X</kbd></span> : <b>Couper</b> (déplacer). &nbsp; <span class="k"><kbd class="b">Ctrl</kbd> + <kbd>S</kbd></span> : <b>Enregistrer</b>.</li>
+      </ul>
+    </div>
+
+    <div class="box vert">
+      <h4>Tout devient mécanique très vite</h4>
+      <p>Inutile d'apprendre tout par cœur : gardez ce mémo près du clavier. Avec la règle des <b>3 zones</b>, vous retrouvez chaque signe en un coup d'œil.</p>
+    </div>
+  </div>
+
+  <!-- Dos -->
+  <div class="panel">
+    <h2 class="orange">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7v10M20 7v10M7 12h10M10 9l-3 3 3 3M14 9l3 3-3 3"/></svg>
+      Espaces typographiques
+    </h2>
+    <p>En typographie française, toutes les espaces n'ont pas la même largeur ni le même rôle.</p>
+
+    <div class="spaces">
+      <div class="sp-row">
+        <div class="sp-head"><span class="sp-name">Espace ordinaire</span><span class="sp-code"><kbd>Espace</kbd></span></div>
+        <div class="sp-desc"><span class="sp-bar"><i style="width:4.5mm"></i></span><span class="sp-txt">Sépare simplement deux mots (coupure autorisée en fin de ligne).</span></div>
+      </div>
+      <div class="sp-row">
+        <div class="sp-head"><span class="sp-name">Espace insécable</span><span class="sp-code"><kbd>Ctrl</kbd>+<kbd class="m">Maj</kbd>+<kbd>Espace</kbd></span></div>
+        <div class="sp-desc"><span class="sp-bar"><i style="width:4.5mm"></i></span><span class="sp-txt">Empêche la coupure en fin de ligne : <b>10&nbsp;000&nbsp;€</b>, <b>14&nbsp;h</b>, avant <b>: ; ! ?</b> et dans <b>«&nbsp;…&nbsp;»</b>. Aussi <span class="k"><kbd class="b">Alt</kbd> + <b>0160</b></span>.</span></div>
+      </div>
+      <div class="sp-row">
+        <div class="sp-head"><span class="sp-name">Espace fine insécable</span><span class="sp-code">Word : <b>202F</b> puis <kbd class="b">Alt</kbd>+<kbd>X</kbd></span></div>
+        <div class="sp-desc"><span class="sp-bar"><i style="width:2mm"></i></span><span class="sp-txt">Plus étroite : mise en page soignée avant <b>; ! ?</b> et séparateur de milliers.</span></div>
+      </div>
+      <div class="sp-row">
+        <div class="sp-head"><span class="sp-name">Espace demi-quadratin</span><span class="sp-code">Word : <b>2002</b> puis <kbd class="b">Alt</kbd>+<kbd>X</kbd></span></div>
+        <div class="sp-desc"><span class="sp-bar"><i style="width:6.5mm"></i></span><span class="sp-txt">Largeur d'un <b>n</b> (demi-cadratin). Utile pour aligner des chiffres ou aérer un titre.</span></div>
+      </div>
+      <div class="sp-row">
+        <div class="sp-head"><span class="sp-name">Espace quadratin</span><span class="sp-code">Word : <b>2003</b> puis <kbd class="b">Alt</kbd>+<kbd>X</kbd></span></div>
+        <div class="sp-desc"><span class="sp-bar"><i style="width:12mm"></i></span><span class="sp-txt">Largeur d'un <b>M</b> (un cadratin). Retrait ou séparation bien marquée.</span></div>
+      </div>
+    </div>
+
+    <h3>Guillemets et tirets</h3>
+    <table class="memo">
+      <tr><td class="sym o">« »</td><td>Guillemets français</td><td class="code"><span class="k"><kbd class="b">Alt</kbd>+0171</span> / <span class="k"><kbd class="b">Alt</kbd>+0187</span></td></tr>
+      <tr><td class="sym o">–</td><td>Tiret demi-quadratin (plages)</td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 0150</span></td></tr>
+      <tr><td class="sym o">—</td><td>Tiret quadratin (dialogues)</td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 0151</span></td></tr>
+    </table>
+
+    <h3>Règles d'espacement en français</h3>
+    <ul>
+      <li><b>Point (.) et virgule (,) :</b> collés au mot, une espace après. <b>Parenthèses ( )</b> et <b>apostrophe (') :</b> sans espace intérieure.</li>
+      <li><b>Signes doubles (: ; ! ?)</b> et <b>guillemets (« … ») :</b> une <b>espace insécable</b> à l'intérieur ou avant le signe.</li>
+    </ul>
+
+    <div class="box bleu">
+      <h4>Dans Word sans retenir les codes</h4>
+      <p>Onglet <b>Insertion &gt; Symbole &gt; Autres symboles &gt; Caractères spéciaux</b> : on y retrouve l'espace insécable, demi-quadratin, quadratin et les tirets. Pour voir les espaces à l'écran, cliquez sur <b>¶</b> (onglet <b>Accueil</b>).</p>
+    </div>
+
+    <div class="spacer"></div>
+    <div class="sign">
+      <b>DB Formation — David Billaud</b> · <span class="site">dbformation.tech</span><br>
+      Mémo remis en formation « Initiation à l'informatique » · Édition 2026<br>
+      À conserver près du clavier.
+    </div>
+  </div>
+
+  <!-- Couverture -->
+  <div class="panel cover">
+    <div class="sur">Initiation à l'informatique</div>
+    <svg class="visuel" viewBox="0 0 180 144" fill="none">
+      <!-- Clavier stylisé + grosse touche 3 niveaux -->
+      <rect x="8" y="8" width="164" height="128" rx="14" fill="#1c4775" stroke="#5d88b5" stroke-width="2.2"/>
+      <!-- Touche 3 / " / # -->
+      <rect x="22" y="20" width="62" height="58" rx="9" fill="#ffffff" stroke="#7fe0d2" stroke-width="2.6"/>
+      <text x="33" y="42" fill="#0e7c7b" font-family="Arial, sans-serif" font-size="18" font-weight="800">3</text>
+      <text x="34" y="68" fill="#14365c" font-family="Arial, sans-serif" font-size="22" font-weight="800">"</text>
+      <text x="64" y="68" fill="#c8611a" font-family="Arial, sans-serif" font-size="19" font-weight="800">#</text>
+      <!-- Touche 0 / à / @ -->
+      <rect x="96" y="20" width="62" height="58" rx="9" fill="#ffffff" stroke="#7fe0d2" stroke-width="2.6"/>
+      <text x="107" y="42" fill="#0e7c7b" font-family="Arial, sans-serif" font-size="18" font-weight="800">0</text>
+      <text x="108" y="68" fill="#14365c" font-family="Arial, sans-serif" font-size="20" font-weight="800">à</text>
+      <text x="133" y="68" fill="#c8611a" font-family="Arial, sans-serif" font-size="18" font-weight="800">@</text>
+      <!-- Touches Maj & Alt Gr -->
+      <rect x="22" y="90" width="62" height="32" rx="7" fill="#0e7c7b" stroke="#7fe0d2" stroke-width="1.8"/>
+      <text x="53" y="111" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Maj</text>
+      <rect x="96" y="90" width="62" height="32" rx="7" fill="#c8611a" stroke="#f7be8c" stroke-width="1.8"/>
+      <text x="127" y="111" text-anchor="middle" fill="#ffffff" font-family="Arial, sans-serif" font-size="13" font-weight="700">Alt Gr</text>
+    </svg>
+    <h1>Saisir sur clavier<br><span>AZERTY</span></h1>
+    <p class="sub">Comprendre la logique des touches, les caractères spéciaux, les accents, les majuscules accentuées et les espaces.</p>
+    <div class="chips"><span>Logique 3 niveaux</span><span>€ @ #</span><span>^ et ¨</span><span>Codes Alt</span><span>Espaces</span></div>
+    <div class="spacer"></div>
+    <div class="who"><b>DB Formation</b>David Billaud<br><span class="dom">dbformation.tech</span></div>
+  </div>
+</section>
+
+<div class="label">Feuille 2 — intérieur (verso de la feuille 1)</div>
+
+<!-- =================== FEUILLE 2 : INTÉRIEUR =================== -->
+<section class="sheet" id="interieur">
+  <i class="fold t" style="left:100mm"></i><i class="fold b" style="left:100mm"></i>
+  <i class="fold t" style="left:200mm"></i><i class="fold b" style="left:200mm"></i>
+
+  <!-- Volet 1 : Logique des touches -->
+  <div class="panel">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"><rect x="2.5" y="5" width="19" height="14" rx="2"/><path d="M6 9h2M10 9h2M14 9h2M18 9h0M6 12.5h2M10 12.5h2M14 12.5h4M7.5 16h9"/></svg>
+      Logique des touches
+    </h2>
+    <p>Sur un clavier <b>AZERTY</b> (Windows), certaines touches affichent <b>2 ou 3 caractères</b>. Leur position sur la touche indique toujours la combinaison à faire :</p>
+
+    <div class="diagram">
+      <svg viewBox="0 0 280 90" fill="none">
+        <!-- Touche agrandie au centre -->
+        <rect x="102" y="8" width="76" height="72" rx="10" fill="#ffffff" stroke="#14365c" stroke-width="2.2"/>
+        <rect x="108" y="14" width="28" height="26" rx="4" fill="#e3f3f2"/>
+        <rect x="108" y="46" width="28" height="28" rx="4" fill="#e8eff7"/>
+        <rect x="142" y="46" width="30" height="28" rx="4" fill="#fdf0e3"/>
+        <text x="122" y="33" text-anchor="middle" fill="#0e7c7b" font-family="Arial, sans-serif" font-size="18" font-weight="800">0</text>
+        <text x="122" y="67" text-anchor="middle" fill="#14365c" font-family="Arial, sans-serif" font-size="19" font-weight="800">à</text>
+        <text x="157" y="67" text-anchor="middle" fill="#c8611a" font-family="Arial, sans-serif" font-size="17" font-weight="800">@</text>
+
+        <!-- Flèche haut gauche -> Maj -->
+        <path d="M108 27H82" stroke="#0e7c7b" stroke-width="1.8"/>
+        <circle cx="108" cy="27" r="2.6" fill="#0e7c7b"/>
+        <text x="78" y="23" text-anchor="end" fill="#0e7c7b" font-family="Arial, sans-serif" font-size="10.5" font-weight="700">Haut gauche</text>
+        <text x="78" y="36" text-anchor="end" fill="#1c2530" font-family="Arial, sans-serif" font-size="9.5">Maj + touche</text>
+
+        <!-- Flèche bas gauche -> Direct -->
+        <path d="M108 60H82" stroke="#14365c" stroke-width="1.8"/>
+        <circle cx="108" cy="60" r="2.6" fill="#14365c"/>
+        <text x="78" y="56" text-anchor="end" fill="#14365c" font-family="Arial, sans-serif" font-size="10.5" font-weight="700">Bas gauche</text>
+        <text x="78" y="69" text-anchor="end" fill="#1c2530" font-family="Arial, sans-serif" font-size="9.5">Appui direct</text>
+
+        <!-- Flèche bas droite -> Alt Gr -->
+        <path d="M172 60H198" stroke="#c8611a" stroke-width="1.8"/>
+        <circle cx="172" cy="60" r="2.6" fill="#c8611a"/>
+        <text x="202" y="56" text-anchor="start" fill="#c8611a" font-family="Arial, sans-serif" font-size="10.5" font-weight="700">Bas droite</text>
+        <text x="202" y="69" text-anchor="start" fill="#1c2530" font-family="Arial, sans-serif" font-size="9.5">Alt Gr + touche</text>
+      </svg>
+      <div class="cap">Exemple : touche 0 / à / @ — même logique pour tout le clavier.</div>
+    </div>
+
+    <h3>Les touches clés à repérer</h3>
+    <ul>
+      <li><b><kbd class="m">Maj</kbd> (Shift, flèche ↑) :</b> deux touches, une à gauche et une à droite. Maintenez-la pour une <b>majuscule</b> ou le caractère en <b>haut à gauche</b>.</li>
+      <li><b><kbd>Verr. Maj</kbd> (cadenas) :</b> bloque les lettres en MAJUSCULES. Sur Windows, elle donne aussi les chiffres de la rangée du haut (<span class="k">1 à 0</span>).</li>
+      <li><b><kbd class="a">Alt Gr</kbd></b> (à droite de la barre d'espace) : donne le 3<sup>e</sup> caractère situé en <b>bas à droite</b> (ex. <b>@</b>, <b>#</b>, <b>€</b>, <b>\</b>).</li>
+      <li><b><kbd class="b">Alt</kbd></b> (à gauche de l'espace) : combinée aux chiffres du <b>pavé numérique</b> pour les codes Alt (majuscules accentuées, symboles).</li>
+      <li><b><kbd>Verr. Num</kbd> :</b> active le pavé numérique à droite. S'il est éteint, les touches déplacent le curseur au lieu d'écrire des chiffres.</li>
+      <li><b>Effacer :</b> <kbd>Retour ←</kbd> efface à <b>gauche</b> du curseur ; <kbd>Suppr</kbd> efface à <b>droite</b>.</li>
+      <li><b><kbd>Entrée</kbd></b> valide ou change de paragraphe ; <kbd>Tab</kbd> décale le texte ou passe au champ suivant d'un formulaire.</li>
+      <li><b><kbd>Fn</kbd> (PC portable) :</b> combinée à <b>F1–F12</b> pour régler le son, la luminosité ou le Wi-Fi.</li>
+    </ul>
+
+    <div class="box">
+      <h4>Pièges fréquents chez les débutants</h4>
+      <ul>
+        <li class="no">Mot de passe refusé ou texte tout en MAJUSCULES : vérifiez si <b>Verr. Maj</b> est allumée.</li>
+        <li class="no">Pour un code Alt, ne tapez pas les chiffres sur la rangée du haut : seul le <b>pavé numérique</b> fonctionne.</li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Volet 2 : Caractères spéciaux & accents -->
+  <div class="panel">
+    <h2>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg>
+      Caractères spéciaux
+    </h2>
+    <table class="memo">
+      <tr><th>Signe</th><th>Nom</th><th>Combinaison AZERTY</th></tr>
+      <tr><td class="sym">€</td><td>Euro</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>E</kbd></span></td></tr>
+      <tr><td class="sym">@</td><td>Arobase (e-mail)</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>à</kbd></span> <span class="note">(touche 0)</span></td></tr>
+      <tr><td class="sym">#</td><td>Dièse (hashtag)</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>"</kbd></span> <span class="note">(touche 3)</span></td></tr>
+      <tr><td class="sym">{ }</td><td>Accolades</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>4</kbd></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>=</kbd></span></td></tr>
+      <tr><td class="sym">[ ]</td><td>Crochets</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>5</kbd></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>)</kbd></span></td></tr>
+      <tr><td class="sym">\</td><td>Antislash</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>8</kbd></span></td></tr>
+      <tr><td class="sym">|</td><td>Barre verticale</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>6</kbd></span></td></tr>
+      <tr><td class="sym">~</td><td>Tilde</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>2</kbd></span> <span class="note">puis Espace</span></td></tr>
+      <tr><td class="sym">_</td><td>Tiret bas (underscore)</td><td class="code">Touche <kbd>8</kbd> <span class="note">(appui direct)</span></td></tr>
+      <tr><td class="sym">° %</td><td>Degré / Pourcent</td><td class="code"><span class="k"><kbd class="m">Maj</kbd> + <kbd>)</kbd></span> / <span class="k"><kbd class="m">Maj</kbd> + <kbd>ù</kbd></span></td></tr>
+      <tr><td class="sym">£ §</td><td>Livre / Paragraphe</td><td class="code"><span class="k"><kbd class="m">Maj</kbd> + <kbd>$</kbd></span> / <span class="k"><kbd class="m">Maj</kbd> + <kbd>!</kbd></span></td></tr>
+    </table>
+
+    <h2 class="vert" style="margin-top:1.5mm">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l7-6 7 6"/><circle cx="9" cy="18" r="1.5" fill="#fff"/><circle cx="15" cy="18" r="1.5" fill="#fff"/></svg>
+      Circonflexe (^) et tréma (¨)
+    </h2>
+    <p>La touche située <b>juste à droite du <kbd>P</kbd></b> porte <b>¨</b> en haut et <b>^</b> en bas. C'est une <b>touche morte</b> : elle s'utilise en <b>2 temps</b>.</p>
+
+    <h3>Accent circonflexe : â ê î ô û</h3>
+    <ul>
+      <li><b>Minuscule :</b> appuyez sur <kbd>^</kbd> (rien ne s'affiche), relâchez, puis tapez la voyelle (<kbd>a</kbd>, <kbd>e</kbd>, <kbd>i</kbd>, <kbd>o</kbd>, <kbd>u</kbd>) → <b>être, hôtel</b>.</li>
+      <li><b>Majuscule (Ê, Ô…) :</b> appuyez sur <kbd>^</kbd>, relâchez, puis faites <span class="k"><kbd class="m">Maj</kbd> + voyelle</span>.</li>
+    </ul>
+
+    <h3>Tréma : ë ï ü ä ö</h3>
+    <ul>
+      <li><b>Minuscule :</b> faites <span class="k"><kbd class="m">Maj</kbd> + <kbd>¨</kbd></span>, relâchez les deux touches, puis tapez la voyelle → <b>Noël, naïf, capharnaüm</b>.</li>
+      <li><b>Majuscule (Ë, Ï…) :</b> <span class="k"><kbd class="m">Maj</kbd> + <kbd>¨</kbd></span>, relâchez, puis <span class="k"><kbd class="m">Maj</kbd> + voyelle</span>.</li>
+    </ul>
+
+    <div class="box vert">
+      <h4>Afficher le signe ^ seul (ex. puissance 2^3)</h4>
+      <p>Appuyez sur <kbd>^</kbd> puis sur la barre <kbd>Espace</kbd> (ou tapez deux fois sur <kbd>^</kbd>). Même principe pour le tilde <b>~</b>.</p>
+    </div>
+  </div>
+
+  <!-- Volet 3 (verso du rabat) : Majuscules accentuées -->
+  <div class="panel flap">
+    <h2 class="orange">
+      <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round"><path d="M13 3l-4 3"/><path d="M7 20V8h10M7 14h8M7 20h10"/></svg>
+      Majuscules accentuées
+    </h2>
+    <p>Sur clavier AZERTY Windows, <span class="k"><kbd class="m">Maj</kbd> + <kbd>é</kbd></span> écrit <b>2</b> (pas <b>É</b>). Pour les majuscules accentuées, utilisez les <b>codes Alt</b>.</p>
+
+    <div class="box vert">
+      <h4>Mode d'emploi en 4 gestes</h4>
+      <ol class="steps">
+        <li>Vérifiez que <kbd>Verr. Num</kbd> est activé.</li>
+        <li><b>Maintenez</b> <kbd class="b">Alt</kbd> (à gauche de l'espace).</li>
+        <li>Tapez le code sur le <b>pavé numérique</b> à droite.</li>
+        <li><b>Relâchez</b> <kbd class="b">Alt</kbd> : la lettre apparaît.</li>
+      </ol>
+    </div>
+
+    <h3>Les 4 indispensables</h3>
+    <table class="memo">
+      <tr><td class="sym o">É</td><td><b>E accent aigu</b><br><span class="note">École, État, Été</span></td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 0201</span></td></tr>
+      <tr><td class="sym o">È</td><td><b>E accent grave</b><br><span class="note">Ère, Ève</span></td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 0200</span></td></tr>
+      <tr><td class="sym o">À</td><td><b>A accent grave</b><br><span class="note">À bientôt, À propos</span></td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 0192</span></td></tr>
+      <tr><td class="sym o">Ç</td><td><b>C cédille</b><br><span class="note">Ça va (aussi Alt+0199)</span></td><td class="code"><span class="k"><kbd class="b">Alt</kbd> + 128</span></td></tr>
+    </table>
+
+    <h3>Autres majuscules et ligatures</h3>
+    <div class="grid2">
+      <div class="alt-pill"><span class="ch">Ê</span><span class="cd">Alt + 0202</span></div>
+      <div class="alt-pill"><span class="ch">Ë</span><span class="cd">Alt + 0203</span></div>
+      <div class="alt-pill"><span class="ch">Â</span><span class="cd">Alt + 0194</span></div>
+      <div class="alt-pill"><span class="ch">Î</span><span class="cd">Alt + 0206</span></div>
+      <div class="alt-pill"><span class="ch">Ï</span><span class="cd">Alt + 0207</span></div>
+      <div class="alt-pill"><span class="ch">Ô</span><span class="cd">Alt + 0212</span></div>
+      <div class="alt-pill"><span class="ch">Ù</span><span class="cd">Alt + 0217</span></div>
+      <div class="alt-pill"><span class="ch">Û</span><span class="cd">Alt + 0219</span></div>
+      <div class="alt-pill"><span class="ch">Œ</span><span class="cd">Alt + 0140</span></div>
+      <div class="alt-pill"><span class="ch">œ</span><span class="cd">Alt + 0156</span></div>
+    </div>
+
+    <div class="box">
+      <h4>Pourquoi un « 0 » devant ?</h4>
+      <p>Avec un <b>0</b> devant (<b>0201</b>, <b>0199</b>), Windows utilise la table moderne. Sans zéro (<b>128</b>), il utilise l'ancienne table : pour <b>Ç</b>, <span class="k"><b>Alt + 128</b></span> et <span class="k"><b>Alt + 0199</b></span> fonctionnent tous les deux.</p>
+    </div>
+
+    <div class="box bleu">
+      <h4>Astuce sans pavé numérique</h4>
+      <p>Pour <b>Ê, Ô, Ë, Ï</b>, la touche morte <kbd>^</kbd> ou <kbd>¨</kbd> fonctionne aussi avec les majuscules (<kbd>^</kbd> puis <span class="k"><kbd class="m">Maj</kbd> + <kbd>E</kbd></span>). Sinon utilisez <span class="k"><kbd class="b">Windows</kbd> + <kbd>.</kbd></span>.</p>
+    </div>
+  </div>
+</section>
+
+<script>
+  // Affichage à l'écran uniquement : réduit les feuilles à la largeur de la fenêtre.
+  (function () {
+    function fit() {
+      var mm = 96 / 25.4, w = 297 * mm + 32;
+      var z = Math.min(1, document.documentElement.clientWidth / w);
+      document.documentElement.style.setProperty('--z', z.toFixed(3));
+    }
+    fit();
+    window.addEventListener('resize', fit);
+  })();
+</script>
+</body>
+</html>
