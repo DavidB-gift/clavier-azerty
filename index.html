@@ -187,8 +187,6 @@
   }
   table.memo td.sym.o { color: var(--orange); background: #fff9f3; }
   table.memo td.code { white-space: nowrap; font-weight: 700; color: #0d2440; }
-  table.memo td.code.wrap { white-space: normal; }
-  table.memo.keys td:nth-child(2) { white-space: nowrap; }
   table.memo td.note { color: var(--gris); font-size: 7.5pt; }
 
   /* Grille 2 colonnes pour codes secondaires */
@@ -533,17 +531,17 @@
       <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></svg>
       Caractères spéciaux
     </h2>
-    <table class="memo keys">
+    <table class="memo">
       <tr><th>Signe</th><th>Nom</th><th>Combinaison AZERTY</th></tr>
       <tr><td class="sym">€</td><td>Euro</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>E</kbd></span></td></tr>
       <tr><td class="sym">@</td><td>Arobase (e-mail)</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>à</kbd></span> <span class="note">(touche 0)</span></td></tr>
       <tr><td class="sym">#</td><td>Dièse (hashtag)</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>"</kbd></span> <span class="note">(touche 3)</span></td></tr>
-      <tr><td class="sym">{ }</td><td>Accolades</td><td class="code wrap"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>'</kbd> <span class="note">(touche 4)</span></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>=</kbd></span></td></tr>
-      <tr><td class="sym">[ ]</td><td>Crochets</td><td class="code wrap"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>(</kbd> <span class="note">(touche 5)</span></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>)</kbd></span></td></tr>
-      <tr><td class="sym">\</td><td>Antislash</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>_</kbd></span> <span class="note">(touche 8)</span></td></tr>
-      <tr><td class="sym">|</td><td>Barre verticale</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>-</kbd></span> <span class="note">(touche 6)</span></td></tr>
-      <tr><td class="sym">~</td><td>Tilde <span class="note">(puis Espace)</span></td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>é</kbd></span> <span class="note">(touche 2)</span></td></tr>
-      <tr><td class="sym">_</td><td>Tiret bas (underscore)</td><td class="code">Touche <kbd>_</kbd> <span class="note">(touche 8)</span></td></tr>
+      <tr><td class="sym">{ }</td><td>Accolades</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>4</kbd></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>=</kbd></span></td></tr>
+      <tr><td class="sym">[ ]</td><td>Crochets</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>5</kbd></span> / <span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>)</kbd></span></td></tr>
+      <tr><td class="sym">\</td><td>Antislash</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>8</kbd></span></td></tr>
+      <tr><td class="sym">|</td><td>Barre verticale</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>6</kbd></span></td></tr>
+      <tr><td class="sym">~</td><td>Tilde</td><td class="code"><span class="k"><kbd class="a">Alt Gr</kbd> + <kbd>2</kbd></span> <span class="note">puis Espace</span></td></tr>
+      <tr><td class="sym">_</td><td>Tiret bas (underscore)</td><td class="code">Touche <kbd>8</kbd> <span class="note">(appui direct)</span></td></tr>
       <tr><td class="sym">° %</td><td>Degré / Pourcent</td><td class="code"><span class="k"><kbd class="m">Maj</kbd> + <kbd>)</kbd></span> / <span class="k"><kbd class="m">Maj</kbd> + <kbd>ù</kbd></span></td></tr>
       <tr><td class="sym">£ §</td><td>Livre / Paragraphe</td><td class="code"><span class="k"><kbd class="m">Maj</kbd> + <kbd>$</kbd></span> / <span class="k"><kbd class="m">Maj</kbd> + <kbd>!</kbd></span></td></tr>
     </table>
@@ -562,13 +560,13 @@
 
     <h3>Tréma : ë ï ü ä ö</h3>
     <ul>
-      <li><b>Minuscule :</b> faites <span class="k"><kbd class="m">Maj</kbd> + <kbd>^</kbd></span>, relâchez les deux touches, puis tapez la voyelle → <b>Noël, naïf, capharnaüm</b>.</li>
-      <li><b>Majuscule (Ë, Ï…) :</b> <span class="k"><kbd class="m">Maj</kbd> + <kbd>^</kbd></span>, relâchez, puis <span class="k"><kbd class="m">Maj</kbd> + voyelle</span>.</li>
+      <li><b>Minuscule :</b> faites <span class="k"><kbd class="m">Maj</kbd> + <kbd>¨</kbd></span>, relâchez les deux touches, puis tapez la voyelle → <b>Noël, naïf, capharnaüm</b>.</li>
+      <li><b>Majuscule (Ë, Ï…) :</b> <span class="k"><kbd class="m">Maj</kbd> + <kbd>¨</kbd></span>, relâchez, puis <span class="k"><kbd class="m">Maj</kbd> + voyelle</span>.</li>
     </ul>
 
     <div class="box vert">
       <h4>Afficher le signe ^ seul (ex. puissance 2^3)</h4>
-      <p>Appuyez sur <kbd>^</kbd> puis sur la barre <kbd>Espace</kbd>. Attention : taper deux fois <kbd>^</kbd> écrit <b>^^</b>.</p>
+      <p>Appuyez sur <kbd>^</kbd> puis sur la barre <kbd>Espace</kbd>. Même principe pour le tilde <b>~</b>. Attention : taper deux fois <kbd>^</kbd> écrit <b>^^</b>.</p>
     </div>
   </div>
 
